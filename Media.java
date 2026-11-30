@@ -19,6 +19,6 @@ public class Media {
   public int getDuration(){
     return duration;
   }
-
+} // end Media class
 
   
