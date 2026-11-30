@@ -3,10 +3,11 @@
 public class Song extends Media{
   private String artist;
 
-  // Constructor
+  // Song Class Constructor
   public Song (String title, String artist, int duration){
     super(title, duration);
     this.artist = artist;
+  }
 
   // Return artist name
   public String getArtist(){
