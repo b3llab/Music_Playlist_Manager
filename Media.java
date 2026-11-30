@@ -1,6 +1,6 @@
 // Parent class for Song. Contains shared media info and demonstrates inheritance.
 
-public class Media {
+public abstract class Media {
   private String title;
   private int duration;
 
