@@ -17,5 +17,3 @@ public class Main{
   // Create playlist controls
   // Create and display menu
 }
-
-}
