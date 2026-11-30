@@ -35,17 +35,13 @@ public class Song extends Media implements Playable{
     return artist;
   }
 
-  /** 
-    * Display song that is playing.
-  */
+  /** Display song that is playing. */
   @Override
   public void play(){
     System.out.println("Now playing: " + getTitle());
   }
 
-/** 
-  * Display song that is paused.
-*/
+/** Display song that is paused. */
   @Override
   public void pause(){
     System.out.println("Paused: " + getTitle());
