@@ -13,7 +13,15 @@
   * @author Bella Burks
 */
 public class Main{
-  // Create playlist
-  // Create playlist controls
-  // Create and display menu
+ /**
+ * Starts the Music Playlist Manager.
+ *
+ * @param args command-line arguments
+ */
+public static void main(String[] args){ 
+ // Create playlist
+ // Create playlist controls
+ // Create and display menu
 }
+ 
+} // end Main
