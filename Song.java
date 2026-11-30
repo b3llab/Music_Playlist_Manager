@@ -1,6 +1,6 @@
 // Create the Song class with title, artist, and duration
 
-public Class Song extends Media{
+public class Song extends Media{
   private String artist;
 
   // Constructor
