@@ -4,7 +4,7 @@ public class Media {
   private String title;
   private int duration;
 
-  // Song Class Constructor
+  // Media Class Constructor
   public Media(String title, int duration){
     this.title = title;
     this.duration = duration;
