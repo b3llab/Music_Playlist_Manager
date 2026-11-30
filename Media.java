@@ -6,7 +6,9 @@
 */
 
 /**
-  * A class that represents a type of media.
+  * A class that represents a media in Music Playlist Manager
+  * 
+  * @author Bella Burks
 */
 public abstract class Media {
   private String title;
@@ -14,6 +16,7 @@ public abstract class Media {
 
 /**
   * Create a new media with a title and duration.
+  *
   * @param title The title of the media.
   * @param duration The duration of the media.
 */
