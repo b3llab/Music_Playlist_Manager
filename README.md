@@ -1,6 +1,6 @@
 # Music Playlist Manager
 ### Team Names
-Bella Burks, 
+Bella Burks, Quanterian Hill
 
 ### Project Description
 
