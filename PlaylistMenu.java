@@ -16,7 +16,7 @@ import java.util.Scanner;
 */ 
 public class PlaylistMenu {
   private static final int MIN = 1;
-  private static final int MAX = 7;
+  private static final int MAX = 8;
   
   private Playlist playlist;
   private PlaylistControls controls;
@@ -44,10 +44,11 @@ public class PlaylistMenu {
       System.out.println("3. Play Next Song");
       System.out.println("4. Play Previous Song");
       System.out.println("5. Shuffle Playlist");
-      System.out.println("6. Display Whole Playlist with Position #s and Total Duration");
-      System.out.println("7. Exit");
+      System.out.println("6. Undo Last Action");
+      System.out.println("7. Display Whole Playlist with Position #s and Total Duration");
+      System.out.println("8. Exit");
       System.out.println();
-      System.out.print("Enter you choice ==>");
+      System.out.print("Enter your choice ==>");
 
       choice = getChoice();
       takeAction(choice);
@@ -110,9 +111,11 @@ public class PlaylistMenu {
         break;
       case 5: // User shuffles playlist
         break;
-      case 6: // User displays whole playlist with position #s and total duration
+      case 6: // User undo last action
         break;
-      case 7: // User exits
+      case 7: // User displays whole playlist with position #s and total duration
+        break;
+      case 8: // User exits
         break;
     } // switch
     
