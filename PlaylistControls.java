@@ -18,7 +18,7 @@ public class PlaylistControls {
   /**
    * Creates a PlaylistControls with a playlist.
    *
-   * @param playlist
+   * @param playlist the playlist the cotroller manages
   */
   public PlaylistControls(Playlist playlist) {
     this.playlist = playlist;
@@ -73,7 +73,7 @@ public class PlaylistControls {
     playlist.shuffle();
     System.out.println("Playlist shuffled!");
     System.out.println(playlist.display());
-  }
+  } // end shuffle
 
 /**
  * Undoes the most recent playlist edit.
@@ -87,6 +87,6 @@ public void undo() {
         System.out.println("Undone: " + result);
         System.out.println(playlist.display());
     }
-}
+} // end undo
   
 } // end PlaylistControls
