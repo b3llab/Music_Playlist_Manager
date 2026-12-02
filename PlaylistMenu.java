@@ -45,7 +45,7 @@ public class PlaylistMenu {
 			System.out.println("4. Play Previous Song");
 			System.out.println("5. Shuffle Playlist");
 			System.out.println("6. Undo Last Action");
-			System.out.println("7. Display Whole Playlist with Position #s and Total Duration");
+			System.out.println("7. Display Playlist");
 			System.out.println("8. Exit");
 			System.out.println();
 
