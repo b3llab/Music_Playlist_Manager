@@ -20,8 +20,14 @@ public class Main{
  */
 public static void main(String[] args){ 
  // Create playlist
+ Playlist playlist = new Playlist();
+ 
  // Create playlist controls
+ PlaylistControls controls = new PlaylistControls(playlist);
+ 
  // Create and display menu
+ PlaylistMenu menu = new PlaylistMenu(playlist, controls);
+ menu.displayMenu(); // starts CLI
 }
  
 } // end Main
