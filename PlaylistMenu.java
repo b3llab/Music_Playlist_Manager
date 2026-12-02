@@ -56,20 +56,20 @@ public class PlaylistMenu {
 	} // end displayMenu
 
 	/**
- * Gets the user's menu choice.
- *
- * @return the user's menu selection
- */
-public int getChoice() {
-    int choice = getIntInput("Enter your choice ==> ");
+	* Gets the user's menu choice.
+	*
+	* @return the user's menu selection
+	*/
+	public int getChoice() {
+		int choice = getIntInput("Enter your choice ==> ");
 
-    while (choice < MIN || choice > MAX) {
-        System.out.println("The choice " + choice + " entered is out of range.");
-        choice = getIntInput("Enter your choice again ==> ");
-    }
+		while (choice < MIN || choice > MAX) {
+			System.out.println("The choice " + choice + " entered is out of range.");
+			choice = getIntInput("Enter your choice again ==> ");
+		}
 
-    return choice;
-} // end getChoice
+		return choice;
+	} // end getChoice
 
 
 	/**
@@ -97,8 +97,8 @@ public int getChoice() {
 			controls.shuffle();
 			break;
 		case 6: // User undo last action
-    		controls.undo();
-   			break;
+			controls.undo();
+			break;
 		case 7: // User displays whole playlist with position #s and total duration
 			System.out.println(playlist.display());
 			break;
