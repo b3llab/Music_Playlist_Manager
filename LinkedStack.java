@@ -1,6 +1,6 @@
 /**
 * Project: Music Playlist Manager
-* Team: Bella Burks, ...
+* Team: Bella Burks, Quanterian Hill
 * Course: Data Structures
 * Date: December 2, 2026
 */
@@ -12,7 +12,8 @@ import java.util.EmptyStackException;
  * peek are all O(1). Used for the playlist's undo history.
  *
  * @param <T> element type
- */
+ * @author Quanterian Hill
+*/
 public class LinkedStack<T> {
   private Node<T> top;
   private int size;
@@ -27,7 +28,7 @@ public class LinkedStack<T> {
    * Pushes an element onto the top.
    *
    * @param data element to push
-   */
+  */
   public void push(T data) {
     Node<T> n = new Node<>(data);
     n.setNext(top);
@@ -40,7 +41,7 @@ public class LinkedStack<T> {
    *
    * @return the top element
    * @throws EmptyStackException if empty
-   */
+  */
   public T pop() {
     if (top == null) {
       throw new EmptyStackException();
@@ -56,7 +57,7 @@ public class LinkedStack<T> {
    *
    * @return the top element
    * @throws EmptyStackException if empty
-   */
+  */
   public T peek() {
     if (top == null) {
       throw new EmptyStackException();
@@ -64,10 +65,18 @@ public class LinkedStack<T> {
     return top.getData();
   }
 
-  /** @return true if the stack has no elements */
+  /** 
+   * Checks if stack contains any elements
+   * 
+   * @return true if the stack has no elements 
+  */
   public boolean isEmpty() { return top == null; }
 
-  /** @return number of elements */
+  /** 
+   * Returns the number of elements in the stack.
+   * 
+   * @return number of elements 
+  */
   public int size() { return size; }
 
   /** Removes all elements. */
