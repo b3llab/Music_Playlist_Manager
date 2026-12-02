@@ -10,10 +10,9 @@ The Music Playlist Manager is an application that allows users to create, manage
    - shuffling the playlist
    - displaying the full playlist
 
+Repository Link: https://github.com/b3llab/Music_Playlist_Manager.git
+
 ### How to Compile and Run
-#### Required
-- Java Development Kit (JDK) installed
-- Terminal or command prompt
 #### Compile
 1. Download the project
 2. Compile all Java files using: javac *.java
