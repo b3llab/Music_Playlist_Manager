@@ -15,7 +15,7 @@ The Music Playlist Manager is an application that allows users to create, manage
 - Java Development Kit (JDK) installed
 - Terminal or command prompt
 #### Compile
-1. Downloading the project
+1. Download the project
 2. Compile all Java files using: javac *.java
 #### Run
 Run the program using: java Main
