@@ -5,8 +5,6 @@
 * Date: December 2, 2026
 */
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.NoSuchElementException;
 import java.util.Random;
 
@@ -45,7 +43,7 @@ public class DoublyLinkedList<T> {
    * Adds an element at the front. O(1).
    *
    * @param data element to add
-   */
+  */
   public void addFirst(T data) {
     Node<T> n = new Node<>(data);
     if (head == null) {
@@ -63,7 +61,7 @@ public class DoublyLinkedList<T> {
    * Adds an element at the back. O(1).
    *
    * @param data element to add
-   */
+  */
   public void addLast(T data) {
     Node<T> n = new Node<>(data);
     if (tail == null) {
@@ -83,7 +81,7 @@ public class DoublyLinkedList<T> {
    * @param index 0..size (size means append)
    * @param data element to add
    * @throws IndexOutOfBoundsException if index is invalid
-   */
+  */
   public void addAt(int index, T data) {
     if (index < 0 || index > size) {
       throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
@@ -109,7 +107,7 @@ public class DoublyLinkedList<T> {
    *
    * @return the removed element
    * @throws NoSuchElementException if empty
-   */
+  */
   public T removeFirst() {
     if (head == null) {
       throw new NoSuchElementException("List is empty");
@@ -130,7 +128,7 @@ public class DoublyLinkedList<T> {
    *
    * @return the removed element
    * @throws NoSuchElementException if empty
-   */
+  */
   public T removeLast() {
     if (tail == null) {
       throw new NoSuchElementException("List is empty");
@@ -250,29 +248,27 @@ public class DoublyLinkedList<T> {
 
   /**
    * Randomly rearranges the nodes by collecting them in a temporary
-   * ArrayList buffer, shuffling the buffer, and re-linking every node in
-   * the new order. Node objects are reused, so outside references to nodes
-   * stay valid.
+   * Uses the Fisher-Yates shuffle algorithm without creating
+   * another collection.
    *
    * @param rnd source of randomness
   */
   public void shuffle(Random rnd) {
     if (size < 2) {
-      return;
+        return;
     }
-    ArrayList<Node<T>> buffer = new ArrayList<>();
-    for (Node<T> cur = head; cur != null; cur = cur.getNext()) {
-      buffer.add(cur);
+
+    for (int i = size - 1; i > 0; i--) {
+        int randomIndex = rnd.nextInt(i + 1);
+
+        Node<T> current = getNode(i);
+        Node<T> randomNode = getNode(randomIndex);
+
+        T temp = current.getData();
+        current.setData(randomNode.getData());
+        randomNode.setData(temp);
     }
-    Collections.shuffle(buffer, rnd);
-    for (int i = 0; i < buffer.size(); i++) {
-      Node<T> n = buffer.get(i);
-      n.setPrev(i == 0 ? null : buffer.get(i - 1));
-      n.setNext(i == buffer.size() - 1 ? null : buffer.get(i + 1));
-    }
-    head = buffer.get(0);
-    tail = buffer.get(buffer.size() - 1);
-  }
+  } // end shuffle
 
   /** Removes all elements. */
   public void clear() {
