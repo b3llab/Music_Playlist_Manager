@@ -48,7 +48,6 @@ public class PlaylistMenu {
 			System.out.println("7. Display Whole Playlist with Position #s and Total Duration");
 			System.out.println("8. Exit");
 			System.out.println();
-			System.out.print("Enter your choice ==> ");
 
 			choice = getChoice();
 			takeAction(choice);
