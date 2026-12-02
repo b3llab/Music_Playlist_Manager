@@ -1,11 +1,16 @@
 /**
-* Project: Music Playlist Manager
-* Team: Bella Burks, ...
-* Course: Data Structures
-* Date: December 2, 2026
+ * Project: Music Playlist Manager
+ * Team: Bella Burks, Quanterian Hill
+ * Course: Data Structures
+ * Date: December 2, 2026
 */
 
-/** Records that a song was removed, so undo puts it back where it was. */
+/** 
+ * Records that a song was removed
+ * so undo puts it back where it was. 
+ *
+ * @author Quanterian Hill
+*/
 public class RemoveAction extends EditAction {
   private final Media song;
   private final int index;
@@ -21,11 +26,22 @@ public class RemoveAction extends EditAction {
     this.index = index;
   }
 
+  /**
+   * Reverses the removal of a song by reinserting it into the playlist
+   * at its original position.
+   *
+   * @param playlist the playlist where the song will be restored
+  */
   @Override
   public void undo(Playlist playlist) {
     playlist.rawInsert(index, song);
   }
 
+  /**
+   * Returns a description of the removal action.
+   *
+   * @return a message identifying the song that was removed
+  */  
   @Override
   public String describe() {
     return "Removed \"" + song.getTitle() + "\"";
