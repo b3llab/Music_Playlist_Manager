@@ -48,7 +48,7 @@ public class PlaylistMenu {
 			System.out.println("7. Display Whole Playlist with Position #s and Total Duration");
 			System.out.println("8. Exit");
 			System.out.println();
-			System.out.print("Enter your choice ==>");
+			System.out.print("Enter your choice ==> ");
 
 			choice = getChoice();
 			takeAction(choice);
@@ -56,42 +56,20 @@ public class PlaylistMenu {
 	} // end displayMenu
 
 	/**
-	  * Gets user's menu choice.
-	  *
-	  * @return the user's menu selection
-	*/
-	public int getChoice() {
-		int choice;
+ * Gets the user's menu choice.
+ *
+ * @return the user's menu selection
+ */
+public int getChoice() {
+    int choice = getIntInput("Enter your choice ==> ");
 
-		// Checks if input is an integer
-		while (!sc.hasNextInt()) {
-			System.out.println("Invalid input. Please input a number.");
-			sc.next();
-			System.out.print("Enter your choice again ==>");
-		} // while
+    while (choice < MIN || choice > MAX) {
+        System.out.println("The choice " + choice + " entered is out of range.");
+        choice = getIntInput("Enter your choice again ==> ");
+    }
 
-		choice = sc.nextInt();
-  sc.nextLine();
-
-		// Checks if input is within range
-		while (choice < MIN || choice > MAX) {
-			System.out.println("The choice " + choice + " entered is out of range.");
-			System.out.print("Enter the choice again ==> ");
-
-			// Checks if input is valid integer
-			while(!sc.hasNextInt()) {
-				System.out.println("Invalid input. Please enter a number.");
-				sc.next();
-				System.out.print("Enter your choice again ==> ");
-			}
-
-			choice = sc.nextInt();
-   sc.nextLine();
-		} // while
-
-		// Return valid choice
-		return choice;
-	} // end getChoice
+    return choice;
+} // end getChoice
 
 
 	/**
@@ -119,14 +97,8 @@ public class PlaylistMenu {
 			controls.shuffle();
 			break;
 		case 6: // User undo last action
-			String undone = playlist.undo();
-
-			if (undone == null) {
-				System.out.println("There are no actions to undo.");
-			} else {
-				System.out.println("Undid: " + undone);
-			}
-			break;
+    		controls.undo();
+   			break;
 		case 7: // User displays whole playlist with position #s and total duration
 			System.out.println(playlist.display());
 			break;
