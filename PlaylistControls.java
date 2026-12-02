@@ -7,8 +7,8 @@
 
 /**
  * Handles playlist functionality, including playing
- * the next song, playing the previous song, and 
- * shuffling the playlist.
+ * the next song, playing the previous song, 
+ * shuffling the playlist, and undoing an action.
  *
  * @author Bella Burks
 */
