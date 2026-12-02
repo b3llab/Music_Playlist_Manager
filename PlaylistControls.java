@@ -1,6 +1,6 @@
 /**
 * Project: Music Playlist Manager
-* Team: Bella Burks, ...
+* Team: Bella Burks, Quanterian Hill
 * Course: Data Structures
 * Date: December 2, 2026
 */
