@@ -1,6 +1,6 @@
 /**
 * Project: Music Playlist Manager
-* Team: Bella Burks, ...
+* Team: Bella Burks, Quanterian Hill
 * Course: Data Structures
 * Date: December 2, 2026
 */
@@ -11,7 +11,8 @@
  * (next and prev) and LinkedStack (next only).
  *
  * @param <T> element type
- */
+ * @author Quanterian Hill
+*/
 public class Node<T> {
   private T data;
   private Node<T> next;
@@ -21,7 +22,7 @@ public class Node<T> {
    * Creates an unlinked node.
    *
    * @param data the element to store
-   */
+  */
   public Node(T data) {
     this.data = data;
   }
