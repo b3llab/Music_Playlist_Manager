@@ -14,8 +14,7 @@ Repository Link: https://github.com/b3llab/Music_Playlist_Manager.git
 
 ### How to Compile and Run
 #### Compile
-1. Download the project
-2. Compile all Java files using: javac *.java
+Compile all Java files using: javac *.java
 #### Run
 Run the program using: java Main
    
