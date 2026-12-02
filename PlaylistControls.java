@@ -74,5 +74,19 @@ public class PlaylistControls {
     System.out.println("Playlist shuffled!");
     System.out.println(playlist.display());
   }
+
+/**
+ * Undoes the most recent playlist edit.
+*/
+public void undo() {
+    String result = playlist.undo();
+
+    if (result == null) {
+        System.out.println("There are no actions to undo.");
+    } else {
+        System.out.println("Undone: " + result);
+        System.out.println(playlist.display());
+    }
+}
   
 } // end PlaylistControls
