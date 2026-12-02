@@ -1,6 +1,6 @@
 # Music Playlist Manager
 ### Team Names
-Bella Burks, Quanterian Hill
+Bella Burks, Quanterian Hill, Nyah Chambers
 
 ### Project Description
 The Music Playlist Manager is an application that allows users to create, manage, and navigate their music playlist. Features of the music manager include:
@@ -17,8 +17,9 @@ The Music Playlist Manager is an application that allows users to create, manage
 #### Compile
 1. Downloading the project
 2. Open a terminal and navigate to the directory containing project files
-3. Compile all Java files using:
-   ##### javac *.java
+3. Compile all Java files using: javac *.java
+#### Run
+java Main
    
 ### Data Structure Justification
 For the Music Playlist Manager, a doubly linked list was the main data structure. This is the best choice because it allows insertion, removal, navigation, and shuffling features while maintaining the order of the songs. Each node references the previous and next nodes which allows navigation through the playlist. A doubly linked list does not require all elements to shift when adding or removing songs, unlike ArrayLists.
