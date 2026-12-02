@@ -1,8 +1,78 @@
 /**
-* Project: Music Playlist Manager
-* Team: Bella Burks, Quanterian Hill
-* Course: Data Structures
-* Date: December 2, 2026
+ * Project: Music Playlist Manager
+ * Team: Bella Burks, Quanterian Hill
+ * Course: Data Structures
+ * Date: December 2, 2026
 */
 
-// Handles music-player functionality, including next song, previous song, current song tracking, and shuffle.
+/**
+ * Handles playlist functionality, including playing
+ * the next song, playing the previous song, and 
+ * shuffling the playlist.
+ *
+ * @author Bella Burks
+*/
+public class PlaylistControls {
+  private Playlist playlist;
+
+  /**
+   * Creates a PlaylistControls with a playlist.
+   *
+   * @param playlist
+  */
+  public PlaylistControls(Playlist playlist) {
+    this.playlist = playlist;
+  }
+
+  /**
+   * Moves to and plays the next song in the playlist.
+   * Displays a message if there is no next song.
+  */
+  public void playNext() {
+    Media song = playlist.next();
+
+    if (song == null) {
+      if (playlist.isEmpty()) {
+        System.out.println("The playlist is empty.");
+      } else {
+        System.out.println("There is no next song.");
+      }
+    } else if (song instanceof Playable) {
+      ((Playable) song).play();
+    }
+  } // end playNext
+
+  /**
+   * Moves to and plays the previous song in the playlist.
+   * Displays a message if there is no previous song.
+  */
+  public void playPrevious() {
+    Media song = playlist.previous();
+
+    if (song == null) {
+      if (playlist.isEmpty()) {
+        System.out.println("The playlist is empty.");
+      } else {
+        System.out.println("There is no previous song.");
+      }
+    } else if (song instanceof Playable) {
+      ((Playable) song).play();
+    }
+  } // end playPrevious
+
+  /**
+   * Randomly rearranges the songs in the playlist.
+   * Displays the updated playlist after shuffling.
+  */
+  public void shuffle() {
+    if (playlist.size() < 2) {
+      System.out.println("Add at least two songs to shuffle.");
+      return;
+    }
+
+    playlist.shuffle();
+    System.out.println("Playlist shuffled!");
+    System.out.println(playlist.display());
+  }
+  
+} // end PlaylistControls
