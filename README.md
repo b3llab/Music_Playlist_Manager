@@ -16,10 +16,9 @@ The Music Playlist Manager is an application that allows users to create, manage
 - Terminal or command prompt
 #### Compile
 1. Downloading the project
-2. Open a terminal and navigate to the directory containing project files
-3. Compile all Java files using: javac *.java
+2. Compile all Java files using: javac *.java
 #### Run
-java Main
+Run the program using: java Main
    
 ### Data Structure Justification
 For the Music Playlist Manager, a doubly linked list was the main data structure. This is the best choice because it allows insertion, removal, navigation, and shuffling features while maintaining the order of the songs. Each node references the previous and next nodes which allows navigation through the playlist. A doubly linked list does not require all elements to shift when adding or removing songs, unlike ArrayLists.
