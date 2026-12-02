@@ -1,6 +1,6 @@
 /**
 * Project: Music Playlist Manager
-* Team: Bella Burks, ...
+* Team: Bella Burks, Quanterian Hill
 * Course: Data Structures
 * Date: December 2, 2026
 */
@@ -57,7 +57,7 @@ public class DoublyLinkedList<T> {
       head = n;
     }
     size++;
-  }
+  } // end addFirst
 
   /**
    * Adds an element at the back. O(1).
@@ -75,7 +75,7 @@ public class DoublyLinkedList<T> {
       tail = n;
     }
     size++;
-  }
+  } // end addLast
 
   /**
    * Inserts an element so it ends up at the given 0-based index.
@@ -102,7 +102,7 @@ public class DoublyLinkedList<T> {
       at.setPrev(n);
       size++;
     }
-  }
+  } // end addAt
 
   /**
    * Removes and returns the first element.
@@ -113,7 +113,7 @@ public class DoublyLinkedList<T> {
   public T removeFirst() {
     if (head == null) {
       throw new NoSuchElementException("List is empty");
-    }
+    } 
     T data = head.getData();
     head = head.getNext();
     if (head == null) {
@@ -123,7 +123,7 @@ public class DoublyLinkedList<T> {
     }
     size--;
     return data;
-  }
+  } // end removeFirst
 
   /**
    * Removes and returns the last element.
@@ -144,7 +144,7 @@ public class DoublyLinkedList<T> {
     }
     size--;
     return data;
-  }
+  } // end removeLast
 
   /**
    * Removes the element at a 0-based index.
@@ -152,7 +152,7 @@ public class DoublyLinkedList<T> {
    * @param index 0..size-1
    * @return the removed element
    * @throws IndexOutOfBoundsException if index is invalid
-   */
+  */
   public T removeAt(int index) {
     if (index < 0 || index >= size) {
       throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
@@ -168,14 +168,14 @@ public class DoublyLinkedList<T> {
     n.getNext().setPrev(n.getPrev());
     size--;
     return n.getData();
-  }
+  } // end removeAt
 
   /**
    * Removes the first element equal to the given value.
    *
    * @param value element to remove
    * @return true if something was removed
-   */
+  */
   public boolean removeValue(T value) {
     int idx = indexOf(value);
     if (idx == -1) {
@@ -183,7 +183,7 @@ public class DoublyLinkedList<T> {
     }
     removeAt(idx);
     return true;
-  }
+  } // end removeValue
 
   /**
    * Returns the node at a 0-based index, walking from whichever end is closer.
@@ -191,7 +191,7 @@ public class DoublyLinkedList<T> {
    * @param index 0..size-1
    * @return the node
    * @throws IndexOutOfBoundsException if index is invalid
-   */
+  */
   public Node<T> getNode(int index) {
     if (index < 0 || index >= size) {
       throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
@@ -209,24 +209,24 @@ public class DoublyLinkedList<T> {
       }
     }
     return cur;
-  }
+  } // end getNode
 
   /**
    * Returns the element at a 0-based index.
    *
    * @param index 0..size-1
    * @return the element
-   */
+  */
   public T get(int index) {
     return getNode(index).getData();
-  }
+  } // end get
 
   /**
    * Finds the 0-based index of the first element equal to the value.
    *
    * @param value element to look for
    * @return index, or -1 if absent
-   */
+  */
   public int indexOf(T value) {
     int i = 0;
     for (Node<T> cur = head; cur != null; cur = cur.getNext()) {
@@ -236,17 +236,17 @@ public class DoublyLinkedList<T> {
       i++;
     }
     return -1;
-  }
+  } // end indexOf
 
   /**
    * Checks whether an element equal to the value is stored.
    *
    * @param value element to look for
    * @return true if found
-   */
+  */
   public boolean contains(T value) {
     return indexOf(value) != -1;
-  }
+  } // end contains
 
   /**
    * Randomly rearranges the nodes by collecting them in a temporary
@@ -255,7 +255,7 @@ public class DoublyLinkedList<T> {
    * stay valid.
    *
    * @param rnd source of randomness
-   */
+  */
   public void shuffle(Random rnd) {
     if (size < 2) {
       return;
@@ -281,6 +281,12 @@ public class DoublyLinkedList<T> {
     size = 0;
   }
 
+  /**
+   * Returns a string representaion of the doubly linked list.
+   * Bidirectional arrows represent the links between nodes.
+   *
+   * @return a string displaying all elements in the list
+  */
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder("[");
@@ -291,5 +297,5 @@ public class DoublyLinkedList<T> {
       }
     }
     return sb.append("]").toString();
-  }
+  } // end toString
 } // end DoublyLinkedList
