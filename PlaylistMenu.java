@@ -126,6 +126,11 @@ public class PlaylistMenu {
 
 		int duration = getIntInput("Enter song duration in seconds: ");
 
+		while (duration <= 0) {
+        	System.out.println("Duration must be greater than zero.");
+        	duration = getIntInput("Enter song duration in seconds: ");
+    }
+
 		Song song = new Song(title, artist, duration);
 
 		System.out.println("\nWhere would you like to add the song?");
@@ -183,7 +188,7 @@ public class PlaylistMenu {
 
 		if (choice == 1) {
 			System.out.print("Enter song title: ");
-			String title = sc.nextLine();
+			String title = sc.nextLine().trim();
 
 			removed = playlist.removeByTitle(title);
 
