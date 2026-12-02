@@ -1,8 +1,8 @@
 /**
-* Project: Music Playlist Manager
-* Team: Bella Burks, ...
-* Course: Data Structures
-* Date: December 2, 2026
+ * Project: Music Playlist Manager
+ * Team: Bella Burks, Quanterian Hill
+ * Course: Data Structures
+ * Date: December 2, 2026
 */
 
 import java.util.Random;
@@ -14,8 +14,8 @@ import java.util.Random;
  * can be undone. User-facing positions are 1-based. Durations are treated
  * as seconds.
  *
- * @author Bella Burks
- */
+ * @author Quanterian Hill
+*/
 public class Playlist {
   private final String name;
   private final DoublyLinkedList<Media> songs;
@@ -32,7 +32,7 @@ public class Playlist {
    * Creates an empty playlist.
    *
    * @param name playlist name
-   */
+  */
   public Playlist(String name) {
     this(name, new Random());
   }
@@ -42,7 +42,7 @@ public class Playlist {
    *
    * @param name playlist name
    * @param random randomness source for shuffle
-   */
+  */
   public Playlist(String name, Random random) {
     this.name = name;
     this.songs = new DoublyLinkedList<>();
@@ -70,7 +70,7 @@ public class Playlist {
    *
    * @param song the song
    * @return false if a song with the same title already exists
-   */
+  */
   public boolean addFirst(Media song) {
     return addAt(1, song);
   }
@@ -80,7 +80,7 @@ public class Playlist {
    *
    * @param song the song
    * @return false if a song with the same title already exists
-   */
+  */
   public boolean addLast(Media song) {
     return addAt(songs.size() + 1, song);
   }
@@ -92,7 +92,7 @@ public class Playlist {
    * @param song the song
    * @return false if a song with the same title already exists
    * @throws IllegalArgumentException if song is null or position is out of range
-   */
+  */
   public boolean addAt(int position, Media song) {
     if (song == null) {
       throw new IllegalArgumentException("Song cannot be null");
@@ -116,7 +116,7 @@ public class Playlist {
    *
    * @param title title to remove
    * @return the removed song, or null if not found
-   */
+  */
   public Media removeByTitle(String title) {
     int pos = findPosition(title);
     if (pos == -1) {
@@ -131,7 +131,7 @@ public class Playlist {
    * @param position 1..size
    * @return the removed song
    * @throws IllegalArgumentException if position is out of range
-   */
+  */
   public Media removeAtPosition(int position) {
     if (position < 1 || position > songs.size()) {
       throw new IllegalArgumentException(
@@ -158,7 +158,7 @@ public class Playlist {
    *
    * @return the new current song, or null if empty or already at the end
    *         (the current song does not change in that case)
-   */
+  */
   public Media next() {
     if (current == null || current.getNext() == null) {
       return null;
@@ -171,7 +171,7 @@ public class Playlist {
    * Moves to the previous song.
    *
    * @return the new current song, or null if empty or already at the start
-   */
+  */
   public Media previous() {
     if (current == null || current.getPrev() == null) {
       return null;
@@ -187,7 +187,7 @@ public class Playlist {
    *
    * @param title title to look for
    * @return the 1-based position, or -1 if not found
-   */
+  */
   public int findPosition(String title) {
     if (title == null) {
       return -1;
@@ -215,7 +215,7 @@ public class Playlist {
    * Undoes the most recent edit (add, remove, or shuffle).
    *
    * @return description of what was undone, or null if nothing to undo
-   */
+  */
   public String undo() {
     if (history.isEmpty()) {
       return null;
@@ -239,7 +239,7 @@ public class Playlist {
    *
    * @param totalSeconds seconds to format
    * @return formatted text
-   */
+  */
   public static String formatDuration(int totalSeconds) {
     int h = totalSeconds / 3600;
     int m = (totalSeconds % 3600) / 60;
@@ -255,7 +255,7 @@ public class Playlist {
    * is marked with ">".
    *
    * @return the display text
-   */
+  */
   public String display() {
     StringBuilder sb = new StringBuilder();
     sb.append("=== ").append(name).append(" ===\n");
